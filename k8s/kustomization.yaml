@@ -1,3 +1,4 @@
-namespace: default
+namespace: footprint
 resources:
   - mysql.yaml
+  - nginx.yaml
