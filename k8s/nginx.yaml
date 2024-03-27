@@ -13,7 +13,7 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: spring
+              name: spring-service
               port:
                 number: 8080
         - path: /
@@ -33,4 +33,4 @@ metadata:
   name: ingress-nginx-configmap
 data:
   tcp-services: |
-    "3306": "default/mysql:33006"
+    "33006": "default/mysql:33006"
