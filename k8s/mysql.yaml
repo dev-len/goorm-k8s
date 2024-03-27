@@ -47,7 +47,7 @@ spec:
             - name: MYSQL_ROOT_PASSWORD
               value: "pf321" # Change this password
           ports:
-            - containerPort: 3306
+            - containerPort: 33006
               name: mysql
           volumeMounts:
             - name: mysql-persistent-storage

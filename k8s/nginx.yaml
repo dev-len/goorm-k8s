@@ -33,4 +33,4 @@ metadata:
   name: ingress-nginx-configmap
 data:
   tcp-services: |
-    "3306": "default/mysql:3306"
+    "3306": "default/mysql:33006"
