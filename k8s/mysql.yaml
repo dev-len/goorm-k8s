@@ -45,7 +45,7 @@ spec:
           name: mysql
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: "<MYSQL_PASSWORD>" # Change this password
+              value: "pf321" # Change this password
           ports:
             - containerPort: 33006
               name: mysql
