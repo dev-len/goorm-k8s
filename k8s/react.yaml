@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kargo.9rum.cc/phase: dev
+  labels:
+    app: react
+    app.kubernetes.io/managed-by: kargocd
+  name: react
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: react
+  template:
+    metadata:
+      labels:
+        app: react
+    spec:
+      containers:
+        - name: react
+          image: lightene/footprint-react:latest
+          ports:
+            - containerPort: 3000
