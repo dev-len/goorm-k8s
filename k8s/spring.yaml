@@ -32,5 +32,71 @@ spec:
             - name: SPRING_DATASOURCE_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: myapp-secret
+                  name: spring-secret
                   key: datasource.username
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: datasource.password
+            - name: SPRING_DATASOURCE_DRIVER
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: datasource.driver-class-name
+            - name: SPRING_FLYWAY_URL
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: flyway.url
+            - name: SPRING_FLYWAY_USER
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: flyway.user
+            - name: SPRING_FLYWAY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: flyway.password
+            - name: AWS_CREDENTIALS_ACCESS
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: cloud.aws.credentials.access-key
+            - name: AWS_CREDENTIALS_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: cloud.aws.credentials.secret-key
+            - name: AWS_S3_BUCKET
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: cloud.aws.s3.bucket
+            - name: AWS_REGION
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: cloud.aws.region.static
+            - name: CLOUDFRONT_DOMAIN_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: cloudfront-domain-name
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: spring-service
+  namespace: default
+spec:
+  selector:
+    app: spring
+  ports:
+    - protocol: TCP
+      nodePort: 30080
+      port: 8080
+  type: LoadBalancer
