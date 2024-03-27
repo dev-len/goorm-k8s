@@ -4,3 +4,4 @@ resources:
   - nginx.yaml
   - spring.yaml
   - react.yaml
+  - configs/spring-secret.yaml
