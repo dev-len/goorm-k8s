@@ -17,8 +17,8 @@ metadata:
   name: mysql-service
 spec:
   ports:
-    - port: 3306
-      targetPort: 3306
+    - port: 33006
+      targetPort: 33006
   selector:
     app: mysql
   type: LoadBalancer
@@ -45,7 +45,7 @@ spec:
           name: mysql
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: "pf321" # Change this password
+              value: "<MYSQL_PASSWORD>" # Change this password
           ports:
             - containerPort: 33006
               name: mysql
