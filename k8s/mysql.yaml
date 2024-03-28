@@ -18,7 +18,7 @@ metadata:
 spec:
   ports:
     - port: 33006
-      targetPort: 33006
+      targetPort: 3306
   selector:
     app: mysql
   type: LoadBalancer
@@ -45,14 +45,48 @@ spec:
           name: mysql
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: "pf321" # Change this password
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secrets
+                  key: MYSQL_ROOT_PASSWORD
+          #            - name: MYSQL_DATABASE
+          #              valueFrom:
+          #                configMapKeyRef:
+          #                  name: mysql-config
+          #                  key: MYSQL_DATABASE
+          #            - name: MYSQL_USER
+          #              valueFrom:
+          #                configMapKeyRef:
+          #                  key: MYSQL_USER
+          #                  name: mysql-config
+          #            - name: MYSQL_PASSWORD
+          #              valueFrom:
+          #                secretKeyRef:
+          #                  key: MYSQL_PASSWORD
+          #                  name: mysql-secrets
           ports:
             - containerPort: 33006
               name: mysql
           volumeMounts:
             - name: mysql-persistent-storage
               mountPath: /var/lib/mysql
+            - name: config-volume
+              mountPath: /etc/mysql/conf.d
+            - name: init-db-volume
+              mountPath: /docker-entrypoint-initdb.d
       volumes:
         - name: mysql-persistent-storage
           persistentVolumeClaim:
             claimName: mysql-pv-claim
+        - name: config-volume
+          configMap:
+            name: mysql-config
+            items:
+              - key: default_auth
+                path: mysql.cnf
+        - name: init-db-volume
+          configMap:
+            name: mysql-config
+            items:
+              - key: init.sql
+                path: init.sql
