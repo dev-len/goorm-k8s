@@ -28,9 +28,9 @@ spec:
           pathType: Prefix
           backend:
             service:
-              name: react
+              name: react-service
               port:
-                number: 80
+                number: 3000
 
 ---
 
