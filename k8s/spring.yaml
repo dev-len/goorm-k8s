@@ -22,43 +22,48 @@ spec:
         - name: spring
           image: lightene/footprint-spring:latest
           ports:
-            - containerPort: 8080
+            - containerPort: 9090
           env:
+            - name: SPRING_SERVER_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: server.port
             - name: SPRING_DATASOURCE_URL
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: datasource.url
+                  key: spring.datasource.url
             - name: SPRING_DATASOURCE_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: datasource.username
+                  key: spring.datasource.username
             - name: SPRING_DATASOURCE_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: datasource.password
+                  key: spring.datasource.password
             - name: SPRING_DATASOURCE_DRIVER
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: datasource.driver-class-name
+                  key: spring.datasource.driver-class-name
             - name: SPRING_FLYWAY_URL
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: flyway.url
+                  key: spring.datasource.url
             - name: SPRING_FLYWAY_USER
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: flyway.user
+                  key: spring.datasource.username
             - name: SPRING_FLYWAY_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: flyway.password
+                  key: spring.datasource.password
             - name: AWS_CREDENTIALS_ACCESS
               valueFrom:
                 secretKeyRef:
@@ -97,6 +102,6 @@ spec:
     app: spring
   ports:
     - protocol: TCP
-      nodePort: 30080
-      port: 8080
+      port: 9090
+      targetPort: 30900
   type: LoadBalancer

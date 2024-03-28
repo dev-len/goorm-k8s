@@ -2,6 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/ssl-redirect: "false"
   name: ingress-nginx
   namespace: default
@@ -15,14 +16,21 @@ spec:
             service:
               name: spring-service
               port:
-                number: 8080
+                number: 80
+        - path: /swagger-ui
+          pathType: Prefix
+          backend:
+            service:
+              name: spring-service
+              port:
+                number: 80
         - path: /
           pathType: Prefix
           backend:
             service:
               name: react
               port:
-                number: 3000
+                number: 80
 
 ---
 
