@@ -24,71 +24,56 @@ spec:
           ports:
             - containerPort: 9090
           env:
-            - name: SPRING_SERVER_PORT
+            - name: port
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: server.port
-            - name: SPRING_DATASOURCE_URL
+                  key: port
+            - name: spring.datasource.url
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.url
-            - name: SPRING_DATASOURCE_USERNAME
+                  key: db_url
+            - name: spring.datasource.username
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.username
-            - name: SPRING_DATASOURCE_PASSWORD
+                  key: db_user
+            - name: spring.datasource.password
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.password
-            - name: SPRING_DATASOURCE_DRIVER
+                  key: db_password
+            - name: spring.datasource.driver-class-name
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.driver-class-name
-            - name: SPRING_FLYWAY_URL
+                  key: db_driver
+            - name: cloud.aws.credentials.access-key
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.url
-            - name: SPRING_FLYWAY_USER
+                  key: aws_access
+            - name: cloud.aws.credentials.secret-key
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.username
-            - name: SPRING_FLYWAY_PASSWORD
+                  key: aws_secret
+            - name: cloud.aws.s3.bucket
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: spring.datasource.password
-            - name: AWS_CREDENTIALS_ACCESS
+                  key: aws_s3
+            - name: cloud.aws.region.static
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: cloud.aws.credentials.access-key
-            - name: AWS_CREDENTIALS_SECRET
+                  key: aws_region
+            - name: cloudfront-domain-name
               valueFrom:
                 secretKeyRef:
                   name: spring-secret
-                  key: cloud.aws.credentials.secret-key
-            - name: AWS_S3_BUCKET
-              valueFrom:
-                secretKeyRef:
-                  name: spring-secret
-                  key: cloud.aws.s3.bucket
-            - name: AWS_REGION
-              valueFrom:
-                secretKeyRef:
-                  name: spring-secret
-                  key: cloud.aws.region.static
-            - name: CLOUDFRONT_DOMAIN_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: spring-secret
-                  key: cloudfront-domain-name
+                  key: cloud_front
 
 ---
 

@@ -5,3 +5,5 @@ resources:
   - spring.yaml
   - react.yaml
   - configs/spring-secret.yaml
+  - configs/mysql-config.yaml
+  - configs/mysql-secret.yaml
