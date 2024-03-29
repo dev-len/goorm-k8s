@@ -18,8 +18,8 @@ metadata:
 spec:
   ports:
     - port: 33006
-      targetPort: 3306
-  selector:
+      targetPort: 33006
+  selector: 
     app: mysql
   type: LoadBalancer
 
