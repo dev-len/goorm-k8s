@@ -1,9 +1,12 @@
 namespace: default
 resources:
   - mysql.yaml
-  - nginx.yaml
   - spring.yaml
   - react.yaml
+  - nginx/nginx.yaml
+  - nginx/react-nginx.yaml
+  - nginx/spring-nginx.yaml
+  - nginx/mysql-nginx.yaml
   - configs/spring-secret.yaml
   - configs/mysql-config.yaml
   - configs/mysql-secret.yaml
