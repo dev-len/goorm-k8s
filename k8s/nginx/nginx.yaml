@@ -11,10 +11,17 @@ spec:
   rules:
     - http:
         paths:
-        - path: /swagger-ui
-          pathType: Prefix
-          backend:
-            service:
-              name: spring-service
-              port:
-                number: 9090
+          - path: /swagger-ui
+            pathType: Prefix
+            backend:
+              service:
+                name: spring-service
+                port:
+                  number: 9090
+          - path: /v3
+            pathType: Prefix
+            backend:
+              service:
+                name: spring-service
+                port:
+                  number: 9090
