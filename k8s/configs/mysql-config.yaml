@@ -12,8 +12,8 @@ data:
     default_authentication_plugin=mysql_native_password
   init.sql: |
     create database if not exists footprint;
-    create user 'fp'@'localhost' identified by '<MYSQL_PASSWORD>';
-    create user 'fp'@'%' identified by '<MYSQL_PASSWORD>';
+    create user 'fp'@'localhost' identified WITH mysql_native_password by '<MYSQL_PASSWORD>';
+    create user 'fp'@'%' identified by WITH mysql_native_password '<MYSQL_PASSWORD>';
     grant all privileges on footprint.* to 'fp'@'localhost';
     grant all privileges on footprint.* to 'fp'@'%';
     flush privileges;

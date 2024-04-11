@@ -2,17 +2,38 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
-    nginx.ingress.kubernetes.io/use-regex: "true"
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
-    nginx.ingress.kubernetes.io/x-forwarded-prefix: "/"
+    # nginx.ingress.kubernetes.io/use-regex: "true"
+    # nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # nginx.ingress.kubernetes.io/x-forwarded-prefix: "/"
   name: spring-nginx
   namespace: default
 spec:
   rules:
     - http:
         paths:
-        - path: /back(/|$)(.*)
+        - path: /api
+          pathType: Prefix
+          backend:
+            service:
+              name: spring-service
+              port:
+                number: 9090
+        - path: /swagger-ui
+          pathType: Prefix
+          backend:
+            service:
+              name: spring-service
+              port:
+                number: 9090
+        - path: /v3
+          pathType: Prefix
+          backend:
+            service:
+              name: spring-service
+              port:
+                number: 9090
+        - path: /v2
           pathType: Prefix
           backend:
             service:

@@ -13,36 +13,16 @@ spec:
 ---
 
 apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: mysql-pv
-spec:
-  volumeMode: Filesystem
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadWriteOnce
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  hostPath:
-    path: /mysql/mysql_data
-  claimRef:
-    name: mysql-pvc
-    namespace: default
-
----
-
-apiVersion: v1
 kind: Service
 metadata:
   name: mysql-service
 spec:
+  type: LoadBalancer
   ports:
-    - port: 33006
-      targetPort: 33006
+    - port: 3306
+      targetPort: 3306
   selector:
     app: mysql
-  type: LoadBalancer
 
 ---
 
@@ -71,7 +51,7 @@ spec:
                   name: mysql-secrets
                   key: MYSQL_ROOT_PASSWORD
           ports:
-            - containerPort: 33006
+            - containerPort: 3306
               name: mysql
           volumeMounts:
             - name: mysql-persistent-storage
@@ -83,7 +63,7 @@ spec:
       volumes:
         - name: mysql-persistent-storage
           persistentVolumeClaim:
-            claimName: mysql-pv-claim
+            claimName: mysql-pvc
         - name: config-volume
           configMap:
             name: mysql-config
