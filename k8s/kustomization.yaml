@@ -3,10 +3,17 @@ resources:
   - mysql.yaml
   - spring.yaml
   - react.yaml
-  - nginx/nginx.yaml
+  
+  # - nginx/nginx.yaml
   - nginx/react-nginx.yaml
   - nginx/spring-nginx.yaml
   - nginx/mysql-nginx.yaml
+  - nginx/monitoring-nginx.yaml
+  
   - configs/spring-secret.yaml
   - configs/mysql-config.yaml
   - configs/mysql-secret.yaml
+  - configs/grafana-config.yaml
+  
+  - monitoring/grafana.yaml
+  - monitoring/prometheus.yaml
