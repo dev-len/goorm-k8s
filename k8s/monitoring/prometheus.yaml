@@ -23,23 +23,34 @@ spec:
       labels:
         app: prometheus
     spec:
+      securityContext:
+        fsGroup: 2000  # 파일 시스템 그룹 설정
+        runAsUser: 1000  # 실행 사용자 설정
       containers:
         - name: prometheus
-          image: prom/prometheus
+          image: prom/prometheus:latest
           ports:
             - containerPort: 9090
+          command:
+            - "prometheus"
+          args: 
+            - "--web.external-url=https://ke4f765103c24a.user-app.krampoline.com/prometheus/"
+            - "--web.route-prefix=/prometheus"
+            - "--config.file=/etc/prometheus/prometheus.yml"
           volumeMounts:
             - name: prometheus-volume
-              mountPath: /data
-          env:
-          - name: HTTP_PROXY
-            value: "http://krmp-proxy.9rum.cc:3128"
-          - name: HTTPS_PROXY
-            value: "http://krmp-proxy.9rum.cc:3128"
+              mountPath: /prometheus
+              readOnly: false
+            - name: prometheus-config-volume
+              mountPath: /etc/prometheus
+              readOnly: true
       volumes:
         - name: prometheus-volume
           persistentVolumeClaim:
             claimName: pvc-prometheus
+        - name: prometheus-config-volume
+          configMap:
+            name: prometheus-config
 ---
 apiVersion: v1
 kind: Service
@@ -50,6 +61,7 @@ spec:
     app: prometheus
   ports:
     - protocol: TCP
-      port: 9099
+      port: 9091
       targetPort: 9090
+
   type: LoadBalancer
