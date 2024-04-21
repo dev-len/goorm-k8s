@@ -74,7 +74,21 @@ spec:
                 secretKeyRef:
                   name: spring-secret
                   key: cloud_front
-
+            - name: kakao.cliend_id
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: kakao_clientId
+            - name: kakao.redirect_uri
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: kakao_redirectURI
+            - name: kakao.password
+              valueFrom:
+                secretKeyRef:
+                  name: spring-secret
+                  key: kakao_password
 ---
 
 apiVersion: v1
