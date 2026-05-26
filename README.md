@@ -12,26 +12,18 @@ React 프론트엔드, Spring Boot 백엔드, MySQL 데이터베이스, Promethe
 
 ```mermaid
 flowchart LR
-    User[사용자] --> Ingress[Nginx Ingress]
+    User["User"]
+    Ingress["Ingress / Nginx"]
+    App["Spring Boot App"]
+    Actuator["/actuator/prometheus"]
+    Prometheus["Prometheus"]
+    Grafana["Grafana"]
 
-    Ingress --> React[React Frontend
-react-service:3000]
-    Ingress --> Spring[Spring Boot API
-spring-service:9090]
-    Ingress --> Prometheus[Prometheus
-prometheus-service:9091]
-    Ingress --> Grafana[Grafana
-grafana-service:3033]
-
-    Spring --> MySQL[MySQL 8.3
-mysql-service:3306]
-
-    Prometheus --> Metrics[/api/actuator/prometheus]
-    Grafana --> Prometheus
-
-    MySQL --> MySQLPVC[(mysql-pvc)]
-    Prometheus --> PromPVC[(pvc-prometheus)]
-    Grafana --> GrafanaPVC[(pvc-grafana)]
+    User --> Ingress
+    Ingress --> App
+    App --> Actuator
+    Prometheus -->|scrape metrics| Actuator
+    Grafana -->|query metrics| Prometheus
 ```
 
 ---
